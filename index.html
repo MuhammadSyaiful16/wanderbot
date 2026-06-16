@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WanderBot — AI Travel Assistant</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="ti ti-plane-tilt"></i>
+          <span>WanderBot</span>
+        </div>
+        <p class="tagline">AI Travel Assistant</p>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="section-label">Quick Topics</p>
+        <div class="nav-items">
+          <button class="nav-btn active" onclick="sendChip('Rekomendasikan destinasi wisata terbaik')">
+            <i class="ti ti-map"></i> Destinasi
+          </button>
+          <button class="nav-btn" onclick="sendChip('Cek prakiraan cuaca destinasi wisata populer')">
+            <i class="ti ti-cloud-sun"></i> Cuaca
+          </button>
+          <button class="nav-btn" onclick="sendChip('Bantu buat estimasi budget perjalanan')">
+            <i class="ti ti-wallet"></i> Budget
+          </button>
+          <button class="nav-btn" onclick="sendChip('Buatkan itinerary perjalanan wisata')">
+            <i class="ti ti-calendar"></i> Itinerary
+          </button>
+          <button class="nav-btn" onclick="sendChip('Tips dan trik traveling yang berguna')">
+            <i class="ti ti-bulb"></i> Travel Tips
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="section-label">Popular Chips</p>
+        <div class="chip-grid">
+          <button class="chip" onclick="sendChip('Destinasi honeymoon romantis di Asia')">🌸 Honeymoon Asia</button>
+          <button class="chip" onclick="sendChip('Backpacking Eropa budget minim')">🎒 Euro Backpack</button>
+          <button class="chip" onclick="sendChip('Wisata keluarga ramah anak di Indonesia')">👨‍👩‍👧 Family Trip</button>
+          <button class="chip" onclick="sendChip('Solo travel aman untuk wanita')">👩 Solo Female</button>
+          <button class="chip" onclick="sendChip('Kuliner wajib coba di Jepang')">🍜 Food Japan</button>
+          <button class="chip" onclick="sendChip('Pantai terbaik di Lombok dan NTB')">🏖️ Pantai NTB</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="clear-btn" onclick="clearChat()">
+          <i class="ti ti-trash"></i> Hapus percakapan
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Chat -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="bot-avatar"><i class="ti ti-robot"></i></div>
+          <div>
+            <h1>WanderBot</h1>
+            <span class="status"><span class="dot"></span> Online • Bilingual</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="badge">Powered by Claude AI</span>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="welcome-card">
+          <div class="welcome-icon"><i class="ti ti-globe"></i></div>
+          <h2>Halo, Traveler! 👋</h2>
+          <p>Saya WanderBot, asisten perjalanan AI kamu. Saya bisa membantu dengan <strong>destinasi wisata</strong>, <strong>estimasi budget</strong>, <strong>itinerary</strong>, hingga <strong>tips traveling</strong>.</p>
+          <p>Tanya dalam Bahasa Indonesia atau English — saya bilingual! 🌏</p>
+          <div class="welcome-chips">
+            <button onclick="sendChip('Rekomendasikan destinasi wisata Asia Tenggara yang wajib dikunjungi')">🌴 Rekomendasi Destinasi</button>
+            <button onclick="sendChip('Cuaca di Bali untuk bulan ini?')">⛅ Cek Cuaca</button>
+            <button onclick="sendChip('Itinerary Yogyakarta 3 hari 2 malam lengkap')">🗺️ Buat Itinerary</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <input
+            id="userInput"
+            type="text"
+            placeholder="Tanya tentang destinasi, cuaca, budget, atau itinerary..."
+            onkeydown="if(event.key==='Enter') sendMessage()"
+            autocomplete="off"
+          />
+          <button class="send-btn" onclick="sendMessage()" aria-label="Kirim">
+            <i class="ti ti-send"></i>
+          </button>
+        </div>
+        <p class="input-hint">
+          <i class="ti ti-info-circle"></i>
+          WanderBot dapat membantu cuaca, budget estimasi, itinerary, dan rekomendasi wisata
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="static/app.js"></script>
+</body>
+</html>
