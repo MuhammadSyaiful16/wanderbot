@@ -5,7 +5,7 @@
 
 // ── CONFIG ─────────────────────────────
 // Ganti dengan Gemini API key kamu dari aistudio.google.com/apikey
-const API_KEY = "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";
+const API_KEY = "API_KEY";
 const GEMINI_URL = `https://openrouter.ai/api/v1/chat/completions`;
 
 const SYSTEM_PROMPT = `You are WanderBot, a bilingual (Indonesian/English) AI travel assistant. You are friendly, enthusiastic about travel, and highly knowledgeable about destinations worldwide.
